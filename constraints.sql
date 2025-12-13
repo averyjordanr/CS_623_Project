@@ -1,0 +1,13 @@
+ALTER TABLE Stock
+  ADD CONSTRAINT fk_stock_product
+  FOREIGN KEY (prodid)
+  REFERENCES Product(prodid)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE;
+
+ALTER TABLE Stock
+  ADD CONSTRAINT fk_stock_depot
+  FOREIGN KEY (depid)
+  REFERENCES Depot(depid)
+  ON DELETE CASCADE
+  ON UPDATE CASCADE;
