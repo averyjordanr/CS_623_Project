@@ -10,13 +10,13 @@ CREATE TABLE Product (
 
 CREATE TABLE Depot (
   depid     VARCHAR(10) PRIMARY KEY,
-  dname     VARCHAR(50) NOT NULL,
-  capacity  INTEGER NOT NULL CHECK (capacity >= 0)
+  addr      VARCHAR(50) NOT NULL,
+  volume    INTEGER NOT NULL CHECK (volume >= 0)
 );
 
 CREATE TABLE Stock (
   prodid    VARCHAR(10) NOT NULL,
   depid     VARCHAR(10) NOT NULL,
-  quantity  INTEGER NOT NULL CHECK (quantity >= 0),
+  quantity  NUMERIC(12,2) NOT NULL,
   PRIMARY KEY (prodid, depid)
 );
